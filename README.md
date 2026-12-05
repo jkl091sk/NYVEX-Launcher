@@ -1,5 +1,7 @@
 # NYVEX Launcher
 
+[Windows x64 installer](https://github.com/jkl091sk/NYVEX-Launcher/raw/refs/heads/gh-pages/NYVEX-Launcher-1.3.0-x64-setup.exe) · [Source ZIP](https://github.com/jkl091sk/NYVEX-Launcher/raw/refs/heads/gh-pages/NYVEX-Launcher-1.3.0-source-code.zip) · [Project overview](https://nyvex-bq4.pages.dev/en/projects/nyvex-launcher/)
+
 **All your games. One place.**
 
 NYVEX Launcher is a Windows x64 game library built with Tauri 2, React, TypeScript and Rust. The interface follows the supplied NYVEX HTML prototype. The desktop build starts with the actual local library and no example games.
