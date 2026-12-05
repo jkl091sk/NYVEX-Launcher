@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="NYVEX Launcher для Windows. Собери игры Steam, Epic Games и ярлыки в одной библиотеке и отслеживай игровое время.">
+<link rel="icon" href="./nyvex.svg" type="image/svg+xml">
+<title>NYVEX Launcher для Windows</title>
+<style>
+:root{color-scheme:dark;font-family:system-ui,sans-serif;background:#090a12;color:#f4f1fa}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 85% 15%,#251637 0%,transparent 56%)}
+main{max-width:1136px;margin:auto;padding:clamp(26px,5vw,72px)}
+header{display:flex;align-items:center;gap:10px;color:#ddd4e9;font-size:.9375rem;font-weight:750;letter-spacing:.1em}
+header .brand{width:34px;height:34px;box-shadow:none;border:0;border-radius:0}
+section.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:center;gap:clamp(25px,5vw,64px);padding:clamp(55px,10vw,130px) 0 44px}
+h1{font-size:clamp(2.4rem,5.3vw,4.6rem);line-height:1;letter-spacing:-.05em;margin:0}
+p{color:#c2b9d1;line-height:1.65}
+a.download{display:inline-flex;align-items:center;min-height:49px;margin:8px 0 0;background:#b82bd0;color:#fff;font-weight:750;text-decoration:none;padding:12px 20px;border-radius:9px}
+a.download:hover{background:#ca39de}
+.downloads{display:flex;flex-wrap:wrap;gap:8px}
+a.download.source{background:#21162f;border:1px solid #674d81}
+a.download.source:hover{background:#342046}
+a:focus-visible,summary:focus-visible{outline:2px solid #e397f5;outline-offset:4px}
+.meta{font-size:.875rem}
+figure{margin:0}
+img{display:block;width:100%;height:auto;border-radius:13px;border:1px solid #3b2b47;box-shadow:0 20px 60px #0006}
+figcaption{font-size:.875rem;color:#c2b9d1;margin-top:10px}
+aside{border-top:1px solid #3b2b47;padding-top:16px;max-width:740px}
+.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:14px;margin-bottom:36px}
+.feature-grid article{padding:18px;border:1px solid #3b2b47;border-radius:12px;background:#161120}
+h2{letter-spacing:-.03em;margin:0 0 14px;font-size:clamp(1.45rem,3vw,2rem)}
+h3{margin:0;font-size:1.06rem}.feature-grid p{margin:6px 0 0}
+ol{padding-left:22px;color:#c2b9d1;line-height:1.65}li+li{margin-top:8px}
+.site-nav{margin-inline-start:auto;display:flex;flex-wrap:wrap;gap:12px;font-size:.85rem;letter-spacing:0}
+.site-nav a,footer a{color:#e8c7ff}footer{margin-top:32px;color:#c2b9d1}summary{cursor:pointer}
+code{overflow-wrap:anywhere;color:#ead6f5}
+@media(max-width:760px){section.hero{grid-template-columns:1fr;padding-top:55px}}
+</style>
+</head>
+<body><main>
+<header><img class="brand" src="./nyvex.svg" alt="" width="34" height="34">NYVEX<nav class="site-nav" aria-label="Навигация"><a href="https://github.com/jkl091sk/NYVEX-Launcher">GitHub</a><a href="#features">Возможности</a><a href="#start">Первый запуск</a><a href="#downloads">Скачать</a></nav></header>
+<section class="hero">
+<div>
+<h1>NYVEX Launcher</h1>
+<p>Единая библиотека для игр Steam, Epic Games и приложений, добавленных вручную.</p>
+<div class="downloads" id="downloads">
+<a class="download" href="https://github.com/jkl091sk/NYVEX-Launcher/releases/download/v1.3.0/NYVEX-Launcher-1.3.0-x64-setup.exe" download>Скачать для Windows x64</a>
+<a class="download source" href="https://github.com/jkl091sk/NYVEX-Launcher/releases/download/v1.3.0/NYVEX-Launcher-1.3.0-source-code.zip" download>Скачать исходный код</a>
+</div>
+<p class="meta">Версия 1.3.0 · Установщик EXE · 10,3 МБ</p>
+</div>
+<figure><img src="./nyvex-preview.png" width="1260" height="800" alt="Главный экран NYVEX Launcher"><figcaption>Главный экран NYVEX Launcher 1.3.0 с примером библиотеки</figcaption></figure>
+</section>
+<section id="features">
+<h2>Что умеет NYVEX Launcher</h2>
+<div class="feature-grid">
+<article><h3>Библиотека игр</h3><p>Находит установленные игры Steam и Epic Games. Другие игры можно добавить через EXE или ярлык Windows. Есть избранное, коллекции и поиск по Ctrl+K.</p></article>
+<article><h3>Запуск и профили</h3><p>Продолжи последнюю игру с главного экрана или выбери случайную по фильтрам. Для игр, добавленных вручную, сохраняй наборы аргументов. История попыток показывает известные ошибки запуска.</p></article>
+<article><h3>Игровое время</h3><p>Часы Steam за всё время берутся из локальных данных аккаунта. Календарь отдельно показывает завершённые сессии NYVEX по дням.</p></article>
+<article><h3>Резервная копия</h3><p>Экспортируй библиотеку, коллекции, обложки и историю в JSON. При импорте данные объединяются с текущей библиотекой.</p></article>
+<article><h3>System Monitor</h3><p>Следи за загрузкой процессора, памятью и свободным местом на дисках внутри лаунчера.</p></article>
+</div>
+</section>
+<aside id="start">
+<h2>Как начать</h2>
+<ol>
+<li>Скачай установщик для Windows x64 и запусти его. Установщик без цифровой подписи. Если WebView2 отсутствует, для его загрузки потребуется интернет.</li>
+<li>Открой приложение и нажми Scan library для поиска игр Steam и Epic. Для других игр выбери Add Game и укажи EXE или ярлык.</li>
+<li>Чтобы запустить игру из библиотеки, нажми Play. Статистика и календарь сессий доступны в разделе Statistics.</li>
+</ol>
+<p>Для сборки из исходников понадобятся Node.js, Rust и инструменты Tauri для Windows. Команды и требования перечислены в README внутри архива.</p>
+<details><summary>Контрольные суммы SHA-256</summary><p>Установщик <code>959cdf4620bb8a2545fb6f58e43e4f34bca201481010cdc92e2aef24759ce637</code></p><p>Исходный код <code>a693eabd61dc1588e5117ca5f836a113257ac381725c66eecfc2c424538b60d4</code></p></details>
+</aside>
+<footer><a href="https://nyvex-bq4.pages.dev/ua/projects/">Інші проєкти NYVEX</a></footer>
+</main></body></html>
