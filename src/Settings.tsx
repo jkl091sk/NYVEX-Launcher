@@ -177,7 +177,7 @@ export default function Settings() {
         {tab === "about" && (
           <>
             <h2>NYVEX Launcher</h2>
-            <p>{t("version", { version: "1.3.0" })}</p>
+            <p>{t("version", { version: "1.4.0" })}</p>
             <p className="mut">{t("welcome")}</p>
           </>
         )}

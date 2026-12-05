@@ -262,5 +262,13 @@
   "not_installed": "This game is marked as uninstalled.",
   "sessionCalendar": "Play session calendar",
   "previousMonth": "Previous month",
-  "nextMonth": "Next month"
+  "nextMonth": "Next month",
+  "monitorPeak": "Peak",
+  "pinnedGames": "Pinned games",
+  "pinGame": "Pin to Home",
+  "unpinGame": "Unpin from Home",
+  "gameNotes": "Game notes",
+  "notesHint": "Keep settings, goals, or reminders for this game.",
+  "addNote": "Add note",
+  "unplayedFilter": "No recorded playtime"
 }

@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.0
+
+- Pin games to Home and store private notes in each game’s detail page. Both are included in library backups.
+- Filter the library by running, pinned, or no recorded playtime, and sort numbered titles naturally.
+- See average and peak CPU or RAM usage in the selected System Monitor window.
+- Refined library controls, Home spacing, and card actions.
+
 ## 1.3.0
 
 - Featured the most recently played installed game on Home and added a filtered random game picker.

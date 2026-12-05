@@ -197,6 +197,16 @@ fn set_game_flags(
 }
 
 #[tauri::command]
+fn personalize_game(
+    state: State<'_, App>,
+    id: String,
+    pinned: Option<bool>,
+    notes: Option<String>,
+) -> Result<()> {
+    Ok(state.db()?.personalize(&id, pinned, notes)?)
+}
+
+#[tauri::command]
 async fn launch_game(app: tauri::AppHandle, id: String, profile: Option<String>) -> Result<()> {
     let state = app.state::<App>();
     let mut game = state.db()?.game(&id)?;
@@ -549,6 +559,7 @@ pub fn run() {
             add_game,
             remove_game,
             set_game_flags,
+            personalize_game,
             launch_game,
             open_installation,
             open_store_page,

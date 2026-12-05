@@ -62,6 +62,10 @@ impl Launch {
 #[derive(Clone, Debug, Deserialize, Serialize)]
 pub struct Config {
     #[serde(default)]
+    pub pinned: bool,
+    #[serde(default)]
+    pub notes: String,
+    #[serde(default)]
     pub profiles: Vec<launch_history::LaunchProfile>,
     pub launch: Launch,
     pub directory: Option<String>,
@@ -151,6 +155,8 @@ impl Manual {
             last_played: None,
             config: Config {
                 profiles: Vec::new(),
+                pinned: false,
+                notes: String::new(),
                 launch: Launch::Executable {
                     path: exe.to_string_lossy().into_owned(),
                     directory: directory
@@ -291,6 +297,8 @@ impl Db {
             }
             game.id = old.id;
             game.config.profiles = old.config.profiles;
+            game.config.pinned = old.config.pinned;
+            game.config.notes = old.config.notes;
             game.config.cover = old.config.cover;
             game.config.background = old.config.background;
         }
@@ -318,6 +326,8 @@ impl Db {
             {
                 let old: Config = serde_json::from_str(&raw)?;
                 let mut updated = game.clone();
+                updated.config.pinned = old.pinned;
+                updated.config.notes = old.notes;
                 updated.config.cover = old.cover;
                 updated.config.background = old.background;
                 updated.config.process = old.process.or(updated.config.process);
@@ -346,6 +356,24 @@ impl Db {
         self.0.execute(
             "DELETE FROM games WHERE id=?1 AND platform='Standalone'",
             [id],
+        )?;
+        Ok(())
+    }
+
+    pub fn personalize(&self, id: &str, pinned: Option<bool>, notes: Option<String>) -> Result<()> {
+        let mut config = self.game(id)?.config;
+        if let Some(pinned) = pinned {
+            config.pinned = pinned;
+        }
+        if let Some(notes) = notes {
+            if !valid_notes(&notes) {
+                return Err(Error::Invalid("game notes"));
+            }
+            config.notes = notes;
+        }
+        self.0.execute(
+            "UPDATE games SET config=?2 WHERE id=?1",
+            params![id, serde_json::to_string(&config)?],
         )?;
         Ok(())
     }
@@ -456,4 +484,8 @@ impl Db {
         })?;
         Ok(sessions.collect::<rusqlite::Result<_>>()?)
     }
+}
+
+fn valid_notes(notes: &str) -> bool {
+    notes.encode_utf16().count() <= 4000 && !notes.contains('\0')
 }

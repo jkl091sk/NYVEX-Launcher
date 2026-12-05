@@ -80,7 +80,7 @@ export default function Updates() {
   const busy = mode === "checking" || mode === "downloading";
   return (
     <>
-      <h2>{t("version", { version: "1.3.0" })}</h2>
+      <h2>{t("version", { version: "1.4.0" })}</h2>
       {active.data ? (
         <>
           <label className="set">

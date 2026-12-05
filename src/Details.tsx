@@ -13,6 +13,7 @@ import {
   useFormat,
 } from "./Library";
 import { steamSeconds, smartCollections, smartMembers } from "./games";
+import { GameNotes } from "./GameNotes";
 import { LaunchHistory, LaunchProfiles } from "./LaunchTools";
 import { useStore } from "./state";
 
@@ -204,6 +205,7 @@ export function Details() {
         </div>
       </section>
       {game.config.launch.kind === "executable" && <LaunchProfiles key={game.id} game={game} busy={active || pending} />}
+      <GameNotes key={game.id} gameId={game.id} notes={game.config.notes ?? ""} />
       <LaunchHistory gameId={game.id} />
       <div className="two">
         <section className="panel">

@@ -312,7 +312,7 @@ export default function App() {
               </span>
               <div>
                 {t("local")}
-                <small>v1.3.0</small>
+                <small>v1.4.0</small>
               </div>
             </div>
             <button

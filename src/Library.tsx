@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query";
 import { useDeferredValue, useState, type CSSProperties } from "react";
 import {
-  Clock3, Download, Gamepad2, HardDrive, Heart, Layers3, Play, Plus,
+  Clock3, Download, Gamepad2, HardDrive, Heart, Layers3, Pin, PinOff, Play, Plus,
   type LucideIcon,
 } from "lucide-react";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -120,6 +120,22 @@ export function GameTile({
       <Heart />
     </button>
   );
+  const [pinPending, setPinPending] = useState(false);
+  const pinned = Boolean(game.config.pinned);
+  const pin = (
+    <button className="tile-pin" aria-label={t(pinned ? "unpinGame" : "pinGame")}
+      title={t(pinned ? "unpinGame" : "pinGame")} aria-pressed={pinned} disabled={!desktop || pinPending}
+      onClick={async () => {
+        setPinPending(true);
+        try {
+          await act(() => api.personalize(game.id, { pinned: !pinned }), ["games"]);
+        } finally {
+          setPinPending(false);
+        }
+      }}>
+      {pinned ? <PinOff /> : <Pin />}
+    </button>
+  );
   const playLabel = pending ? t("launchPending") : running ? t("running") : t("play");
   const play = (
     <button
@@ -151,13 +167,14 @@ export function GameTile({
           </div>
         </button>
         {playedTime && <span className="mut sm">{playedTime}</span>}
+        {pin}
         {favorite}
         {play}
       </div>
     );
   }
   return (
-    <article className={"card " + (wide ? "wide" : "")}>
+    <article className={"card " + (wide ? "wide" : "")} data-pinned={pinned}>
       <button
         className="card-open"
         aria-label={game.name}
@@ -166,8 +183,8 @@ export function GameTile({
       <div className="cv">
         <em aria-hidden>{game.name[0]}</em>
         {art}
+        {pin}
         {favorite}
-
       </div>
       <div className="card-caption">
         <span className="ct" title={game.name}>
@@ -221,6 +238,7 @@ export function Home() {
   const recent = visible
     .filter((g) => g.last_played)
     .sort((a, b) => (b.last_played ?? 0) - (a.last_played ?? 0));
+  const pinned = visible.filter((game) => game.config.pinned);
   const added = [...visible].sort((a, b) => b.added - a.added);
   const continuing = recent.find((game) => game.installed);
   const featured = continuing ?? visible.find((game) => running.includes(game.id))
@@ -294,6 +312,11 @@ export function Home() {
           </div>
         </div>
       </div>
+      {pinned.length > 0 && <section className="home-section pinned-section">
+        <h2><Pin aria-hidden="true" />{t("pinnedGames")}</h2>
+        <div className="row">{pinned.map((game) => <GameTile key={game.id} game={game}
+          running={running.includes(game.id)} steamTime={steamSeconds(game, steamPlaytime)} wide />)}</div>
+      </section>}
       {visible.some((game) => game.installed) && <PlayPicker games={visible} running={running} steamPlaytime={steamPlaytime} />}
       {(
         [
@@ -304,7 +327,7 @@ export function Home() {
       ).map(
         ([key, group]) =>
           group.length > 0 && (
-            <section key={key}>
+            <section key={key} className="home-section">
               <h2>{t(key)}</h2>
               <div className="row">
                 {group.slice(0, 6).map((game) => (
@@ -320,7 +343,7 @@ export function Home() {
             </section>
           ),
       )}
-      <section className="library-overview">
+      <section className="library-overview home-section">
         <h2>{t("overview")}</h2>
         <div className="stats">
           <Stat icon={Gamepad2} label={t("totalGames")} value={visible.length} />
@@ -384,6 +407,7 @@ export function Library({
       search,
       platform,
       status,
+      running,
       sort,
       steamPlaytime,
       tag,
@@ -396,7 +420,7 @@ export function Library({
   );
   return (
     <>
-      <div className="chips">
+      <div className="chips library-controls">
         <button
           aria-pressed={!platform}
           className={"chip " + (!platform ? "on" : "")}
@@ -422,6 +446,9 @@ export function Library({
           <option value="">{t("status")}</option>
           <option value="installed">{t("installed")}</option>
           <option value="uninstalled">{t("uninstalled")}</option>
+          <option value="running">{t("running")}</option>
+          <option value="unplayed">{t("unplayedFilter")}</option>
+          <option value="pinned">{t("pinnedGames")}</option>
         </select>
         <select
           aria-label={t("sort")}

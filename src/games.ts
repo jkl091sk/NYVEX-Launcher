@@ -11,11 +11,16 @@ interface Filters {
   favorites?: boolean;
   recent?: boolean;
   steamPlaytime?: SteamPlaytime;
+  running?: string[];
 }
 
 export function steamSeconds(game: Game, playtime?: SteamPlaytime) {
   const launch = game.config.launch;
   return launch.kind === "steam" ? playtime?.[launch.app_id] : undefined;
+}
+
+function hasPlayed(game: Game, playtime?: SteamPlaytime) {
+  return game.last_played != null || game.seconds > 0 || (steamSeconds(game, playtime) ?? 0) > 0;
 }
 
 export const smartCollections = ["smart-unplayed", "smart-forgotten", "smart-running"] as const;
@@ -29,7 +34,7 @@ export function smartMembers(
     if (game.hidden || !game.installed) return false;
     if (kind === "smart-running") return running.includes(game.id);
     if (kind === "smart-forgotten") return game.last_played != null && game.last_played < now - 30 * 86400;
-    return game.last_played == null && game.seconds === 0 && !(steamSeconds(game, steamPlaytime) ?? 0);
+    return !hasPlayed(game, steamPlaytime);
   }).map((game) => game.id);
 }
 
@@ -47,8 +52,19 @@ export function filterGames(games: Game[], filters: Filters, locale: string) {
     const words = [game.name, game.platform, ...game.config.tags].map(normalize).join(" ");
     return terms.every((term) => words.includes(term));
   };
-  const compareName = (a: Game, b: Game) =>
-    a.name.localeCompare(b.name, locale);
+  const matchesStatus = (game: Game) => {
+    switch (filters.status) {
+      case "running": return filters.running?.includes(game.id);
+      case "unplayed": return !hasPlayed(game, filters.steamPlaytime);
+      case "pinned": return Boolean(game.config.pinned);
+      case "installed": return game.installed;
+      case "uninstalled": return !game.installed;
+      default: return true;
+    }
+  };
+  const collator = new Intl.Collator(locale, { numeric: true });
+  const compareName = (a: Game, b: Game) => collator.compare(a.name, b.name);
+  const members = filters.members && new Set(filters.members);
   return games
     .filter(
       (g) =>
@@ -56,9 +72,9 @@ export function filterGames(games: Game[], filters: Filters, locale: string) {
         (!filters.favorites || g.favorite) &&
         (!filters.recent || g.last_played !== null) &&
         (!filters.platform || g.platform === filters.platform) &&
-        (!filters.members || filters.members.includes(g.id)) &&
+        (!members || members.has(g.id)) &&
         (!filters.tag || g.config.tags.includes(filters.tag)) &&
-        (!filters.status || g.installed === (filters.status === "installed")) &&
+        matchesStatus(g) &&
         matches(g),
     )
     .sort((a, b) => {

@@ -203,3 +203,25 @@ fn opening_a_v1_database_preserves_existing_games() {
     assert!(db.game(&game.id).unwrap().config.profiles.is_empty());
     assert!(db.launch_history(&game.id).unwrap().is_empty());
 }
+
+#[test]
+fn personalization_survives_game_edits_and_merges_without_overwriting_notes() {
+    let fixture = Fixture::new();
+    let mut db = fixture.db();
+    let game = db.add_manual(fixture.manual(), None).unwrap();
+    db.personalize(&game.id, Some(true), Some("Settings for co-op".into()))
+        .unwrap();
+    assert!(db
+        .personalize(&game.id, None, Some("x".repeat(4001)))
+        .is_err());
+    let edited = db.add_manual(fixture.manual(), Some(&game.id)).unwrap();
+    assert!(edited.config.pinned);
+    assert_eq!(edited.config.notes, "Settings for co-op");
+    let backup = db.library_backup().unwrap();
+    db.personalize(&game.id, Some(false), Some("Current note".into()))
+        .unwrap();
+    db.merge_library_backup(backup).unwrap();
+    let restored = db.game(&game.id).unwrap();
+    assert!(restored.config.pinned);
+    assert_eq!(restored.config.notes, "Current note");
+}

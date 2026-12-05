@@ -93,6 +93,7 @@ impl Db {
                     &game.config.profiles,
                     &game.config.launch,
                 )
+                || !super::valid_notes(&game.config.notes)
                 || game.added < 0
             {
                 return Err(Error::Invalid("backup game"));
@@ -104,6 +105,10 @@ impl Db {
                 .optional()?;
             if let Some(current) = current {
                 let mut config: super::Config = serde_json::from_str(&current)?;
+                config.pinned |= game.config.pinned;
+                if config.notes.is_empty() {
+                    config.notes = std::mem::take(&mut game.config.notes);
+                }
                 if config.profiles.is_empty() {
                     config.profiles = std::mem::take(&mut game.config.profiles);
                 }

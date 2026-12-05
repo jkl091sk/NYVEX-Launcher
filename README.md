@@ -1,6 +1,6 @@
 # NYVEX Launcher
 
-[Windows x64 installer](https://github.com/jkl091sk/NYVEX-Launcher/raw/refs/heads/gh-pages/NYVEX-Launcher-1.3.0-x64-setup.exe) · [Source ZIP](https://github.com/jkl091sk/NYVEX-Launcher/raw/refs/heads/gh-pages/NYVEX-Launcher-1.3.0-source-code.zip) · [Project overview](https://nyvex-bq4.pages.dev/en/projects/nyvex-launcher/)
+[Сайт / Website](https://jkl091sk.github.io/NYVEX-Launcher/) · [Windows x64 installer](https://jkl091sk.github.io/NYVEX-Launcher/NYVEX-Launcher-1.4.0-x64-setup.exe) · [Source ZIP](https://jkl091sk.github.io/NYVEX-Launcher/NYVEX-Launcher-1.4.0-source-code.zip)
 
 **All your games. One place.**
 
@@ -62,6 +62,10 @@ Session tracking observes game processes while NYVEX is open, including when it 
 
 The System Monitor reports observable CPU usage, per-core usage, memory, disk capacity, system uptime and the selected DXGI adapter name. GPU load, VRAM usage, temperatures and FPS require additional supported providers and display as unavailable where shown. Steam artwork downloads use the known App ID and cache validated images. Local cover and background imports work offline.
 
+## Personalize your library
+
+Pin a game from its tile to show it on Home. Save private notes in game details. Pins and notes survive rescans and are included in library backups. The library status filter can show running games, pinned games, or games without recorded NYVEX or Steam playtime. System Monitor shows the average and peak of the samples in the selected chart window.
+
 ## Launch tools and play calendar
 
 Home shows the most recently played installed game and offers a random pick from installed games, with platform, tag, and favorite filters. Standalone game details let you save named argument sets and launch with a selected profile. Game details retain the latest 50 launch attempts locally. A dispatched request records that Windows or the launcher accepted the request. Statistics shows a month-by-month calendar of completed NYVEX sessions grouped by local date.
@@ -74,7 +78,7 @@ In Settings → Privacy, export a portable JSON backup with favorites, collectio
 
 ## Release status
 
-Version metadata targets 1.3.0. Review the [release notes and Windows checklist](docs/release.md) before distribution. Some requested features remain open, including automatic discovery beyond Steam and Epic, launch at login, collection icons and ordering, expanded metadata search and screenshots, native notification history.
+Version metadata targets 1.4.0. Review the [release notes and Windows checklist](docs/release.md) before distribution. Some requested features remain open, including automatic discovery beyond Steam and Epic, launch at login, collection icons and ordering, expanded metadata search and screenshots, native notification history.
 
 ### Steam lifetime playtime
 

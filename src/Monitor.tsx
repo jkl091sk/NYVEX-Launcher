@@ -40,6 +40,11 @@ function History({
     previousAt = sample.at;
   }
   const last = segments.at(-1)?.at(-1);
+  const values = samples
+    .filter((sample) => end - sample.at <= windowMs)
+    .map((sample) => sample[channel])
+    .filter((value): value is number => value != null);
+  const average = values.length ? values.reduce((sum, value) => sum + value, 0) / values.length : null;
   return (
     <>
       <div className="monitor-chart" data-channel={channel}>
@@ -69,6 +74,10 @@ function History({
         {!segments.some((segment) => segment.length > 1) && <span className="monitor-chart-empty">{t(desktop ? "monitorWaiting" : "na")}</span>}
       </div>
       <div className="monitor-chart-time mut"><span>{t("monitorPeriod", { seconds: windowMs / 1000 })}</span><span>{t("monitorNow")}</span></div>
+      {average != null && <dl className="monitor-window-stats">
+        <div><dt>{t("average")}</dt><dd>{percent(average)}</dd></div>
+        <div><dt>{t("monitorPeak")}</dt><dd>{percent(Math.max(...values))}</dd></div>
+      </dl>}
     </>
   );
 }

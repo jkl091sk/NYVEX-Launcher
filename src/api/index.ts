@@ -29,6 +29,8 @@ export interface Game {
   config: {
     launch: Launch;
     profiles?: LaunchProfile[];
+    pinned?: boolean;
+    notes?: string;
     directory: string | null;
     process: string | null;
     description: string;
@@ -131,6 +133,8 @@ export const api = {
   remove: (id: string) => call<void>("remove_game", { id }),
   flags: (id: string, flags: { favorite?: boolean; hidden?: boolean }) =>
     call<void>("set_game_flags", { id, ...flags }),
+  personalize: (id: string, patch: { pinned?: boolean; notes?: string }) =>
+    call<void>("personalize_game", { id, ...patch }),
   launch: (id: string, profile?: string) => call<void>("launch_game", profile ? { id, profile } : { id }),
   launchProfiles: (id: string, profiles: LaunchProfile[]) => call<void>("save_launch_profiles", { id, profiles }),
   launchHistory: (id: string) => call<LaunchAttempt[]>("get_launch_history", { id }),

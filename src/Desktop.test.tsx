@@ -99,6 +99,11 @@ beforeEach(async () => {
               : game,
           );
           return;
+        case "personalize_game":
+          games = games.map((game) => game.id === args?.id
+            ? { ...game, config: { ...game.config, ...(typeof args.pinned === "boolean" ? { pinned: args.pinned } : {}), ...(typeof args.notes === "string" ? { notes: args.notes } : {}) } }
+            : game);
+          return;
         case "save_collection":
           collections = [
             ...collections,
@@ -339,4 +344,19 @@ it("shows the correct daily share of an overnight session", async () => {
   const day = within(calendar).getByRole("button", { name: /2, \d{4} · 15 min/ });
   fireEvent.click(day);
   expect(within(calendar).getByRole("link", { name: "Fixture" })).toBeTruthy();
+});
+
+
+it("pins a game from the library and saves notes through game details", async () => {
+  renderApp("/library");
+  fireEvent.click(await screen.findByRole("button", { name: "Pin to Home" }));
+  expect(await screen.findByRole("button", { name: "Unpin from Home" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("link", { name: "Home" }));
+  const pinned = (await screen.findByRole("heading", { name: "Pinned games" })).closest("section")!;
+  fireEvent.click(within(pinned).getByRole("button", { name: "Fixture" }));
+  fireEvent.click(await screen.findByRole("button", { name: "Add note" }));
+  fireEvent.change(screen.getByRole("textbox", { name: "Game notes" }), { target: { value: "Co-op settings" } });
+  fireEvent.click(screen.getByRole("button", { name: "Save" }));
+  expect(await screen.findByText("Co-op settings")).toBeTruthy();
+  expect(invoke).toHaveBeenCalledWith("personalize_game", { id: "steam:1", notes: "Co-op settings" });
 });

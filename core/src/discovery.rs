@@ -383,6 +383,8 @@ fn imported(id: String, name: &str, platform: &str, launch: Launch, folder: &Pat
         last_played: None,
         config: Config {
             profiles: Vec::new(),
+            pinned: false,
+            notes: String::new(),
             launch,
             directory: Some(folder.to_string_lossy().into_owned()),
             process: None,
