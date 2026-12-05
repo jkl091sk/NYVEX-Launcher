@@ -1,0 +1,9 @@
+node_modules/
+dist/
+target/
+work/
+output/
+*.pfx
+*.key
+.env*
+src-tauri/gen/

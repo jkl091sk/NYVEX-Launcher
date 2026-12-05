@@ -1,0 +1,18 @@
+{
+  "identifier": "main",
+  "description": "Local launcher window controls and native file dialogs",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:event:default",
+    "core:window:allow-minimize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "dialog:allow-open",
+    "core:resources:allow-close",
+    "updater:allow-check",
+    "updater:allow-download-and-install"
+  ]
+}
